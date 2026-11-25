@@ -15,9 +15,12 @@ img { max-width: 100%; }
 .top-nav { display: flex; gap: .8rem; margin-left: auto; }
 .nav-item { font: 500 .8rem var(--mono); }
 .paper-container { min-height: calc(100vh - 130px); padding: 32px 0 48px; }
-.content-area { width: 100%; max-width: 680px; margin-inline: auto; outline: none; }
+.content-area { width: 100%; max-width: 800px; margin-inline: auto; outline: none; }
 .page-meta { display: flex; justify-content: space-between; padding-bottom: 1rem; font-size: .7rem; }
 #content { overflow-wrap: anywhere; }
+#content ul { list-style: none; padding-left: 1.5rem; }
+#content ul > li { position: relative; }
+#content ul > li::before { content: ">"; position: absolute; left: -1.25rem; color: #40826d; }
 #content h3 { margin: 2rem 0 1rem; font: 600 1.8rem/1.3 var(--mono); }
 #content > p { margin: 0 0 1.2rem; }
 #content h4, .experience-title { margin-bottom: .8rem; font-size: 1.1rem; font-weight: 600; }

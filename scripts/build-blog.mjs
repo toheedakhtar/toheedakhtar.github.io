@@ -57,7 +57,7 @@ function parsePost(source, filename) {
     displayDate: new Intl.DateTimeFormat('en', {
       year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
     }).format(date),
-    body: marked.parse(match[2], { gfm: true })
+    body: metadata.format === 'html' ? match[2].trim() : marked.parse(match[2], { gfm: true })
   };
 }
 
@@ -69,6 +69,7 @@ function renderPost(post) {
     displayDate: escapeHtml(post.displayDate),
     updated: post.updated.toISOString().slice(0, 10),
     displayUpdated: escapeHtml(post.displayUpdated),
+    attribution: post.attribution ? `<p class="post-attribution"><em>${escapeHtml(post.attribution)}</em></p>` : '',
     label: escapeHtml(post.label || 'field notes'),
     canonical: post.canonical_url
       ? `<link rel="canonical" href="${escapeHtml(post.canonical_url)}">`
